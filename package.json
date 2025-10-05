@@ -1,0 +1,59 @@
+{
+  "name": "skycast-app",
+  "version": "1.0.0",
+  "description": "SkyCast Dashboard - Desktop Application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder -mwl"
+  },
+  "keywords": [
+    "weather",
+    "nasa",
+    "climate",
+    "electron"
+  ],
+  "author": "Cloud Six",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^38.2.1",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.cloudsix.skycast",
+    "productName": "SkyCast Dashboard",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "main.js",
+      "preload.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.weather"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Utility"
+    }
+  }
+}
